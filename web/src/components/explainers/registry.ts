@@ -52,4 +52,22 @@ export const explainers: Record<string, ExplainerInfo> = {
     href: '/tools/agent-interface/',
     load: () => import('./agent-interface/film.js'),
   },
+  'storm-0501': {
+    title: 'How Storm-0501 moved from AD into Entra ID',
+    tagline: 'Identity first. Then the backups.',
+    href: '/tools/storm-0501/',
+    load: () => import('./storm-0501/film.js'),
+  },
+  'scattered-spider': {
+    title: 'How Scattered Spider gets in through the help desk',
+    tagline: 'One phone call. Then the whole directory.',
+    href: '/tools/scattered-spider/',
+    load: () => import('./scattered-spider/film.js'),
+  },
+  'midnight-blizzard': {
+    title: "How Midnight Blizzard used OAuth apps to read Microsoft's email",
+    tagline: 'Apps are identities too.',
+    href: '/tools/midnight-blizzard/',
+    load: () => import('./midnight-blizzard/film.js'),
+  },
 };

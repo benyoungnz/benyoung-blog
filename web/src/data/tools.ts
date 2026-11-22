@@ -144,6 +144,88 @@ export const toolCategories: ToolCategory[] = [
       },
     ],
   },
+  {
+    id: 'identity-explainers',
+    title: 'Identity attack explainers',
+    blurb: 'Animated walkthroughs of real identity attacks across Active Directory, Entra ID and the cloud. How each one worked, step by step, and what it left behind.',
+    icon: 'shield',
+    tone: 'coral',
+    tools: [
+      {
+        slug: 'storm-0501',
+        title: 'How Storm-0501 moved from AD into Entra ID',
+        description:
+          'An animated walkthrough of the Storm-0501 attack Microsoft reported in August 2025. Domain Admin on-prem, the Entra Connect server as the bridge, a synced Global Admin with no MFA, a federated backdoor, and the deletion of Azure backups.',
+        icon: 'shield',
+        badge: 'Explainer',
+        footnote: '6 parts, 25 chapters',
+        href: '/tools/storm-0501/',
+        tags: ['identity', 'entra-id', 'active-directory'],
+        explainer: 'storm-0501',
+        about: [
+          'Storm-0501 never deployed ransomware in Azure. It got an identity, crossed from on-prem Active Directory into Entra ID through the sync infrastructure, gave itself Owner on every subscription, and used those rights to delete the backups and encrypt what was left.',
+          'This explainer follows the attack chain step by step, from the first blind spots in Defender coverage to the ransom demand over Microsoft Teams. Then it shows what a password reset and session revoke would leave behind. The MFA method, the federated domain, the role assignments and the deleted backups all survive containment.',
+          'Every step comes from Microsoft Threat Intelligence\'s report, "Storm-0501\'s evolving techniques lead to cloud-based ransomware" (27 August 2025). Where Microsoft says "we assess", the explainer says so. Domain and tenant names are placeholders. Play it end to end, or turn on "Pause at each chapter" and click through it in a meeting.',
+        ],
+        parts: [
+          { label: 'The estate', text: 'Several AD domains and Entra tenants, and the gaps in Defender coverage.' },
+          { label: 'Into the first tenant', text: 'The Entra Connect server, DCSync, the Directory Sync Account and AzureHound.' },
+          { label: 'The way in', text: 'A synced Global Admin with no MFA, reset on-prem and synced up.' },
+          { label: 'Making it stick', text: 'A federated backdoor, then Owner on every Azure subscription.' },
+          { label: 'Removing recovery', text: 'Data out, backups deleted, locks removed, and encryption with their own key.' },
+          { label: 'What a reset leaves', text: 'Reset and revoke fix one account. Everything else stays.' },
+        ],
+      },
+      {
+        slug: 'scattered-spider',
+        title: 'How Scattered Spider gets in through the help desk',
+        description:
+          'An animated walkthrough of the help desk social engineering attributed to Scattered Spider. A call as the CFO, a reset, Entra ID mapped, a domain controller copied out of sight, and what was publicly reported about the 2025 Marks & Spencer attack.',
+        icon: 'user',
+        badge: 'Explainer',
+        footnote: '5 parts, 24 chapters',
+        href: '/tools/scattered-spider/',
+        tags: ['identity', 'entra-id', 'active-directory'],
+        explainer: 'scattered-spider',
+        about: [
+          'Scattered Spider rarely needs an exploit. It gathers what anyone can find about an executive, calls the help desk as that person, and gets the password and registered device reset. From there it is an ordinary sign-in.',
+          'This explainer follows a 2025 case ReliaQuest attributed to the group, from that call to Entra ID, virtual desktops, a domain controller shut down so NTDS.dit could be copied, and over 1,400 secrets taken from a CyberArk vault. Then it lays out what has been made public about the Marks & Spencer attack, with each step marked as reported or as said by M&S, and ends on the help desk as a security control.',
+          'Sources are ReliaQuest\'s case as reported by CSO Online (July 2025), BleepingComputer\'s reporting (April 2025), and evidence M&S gave to the UK Business and Trade Committee (July 2025). Attribution of the M&S attack to Scattered Spider is reported, not confirmed. The caller\'s line is illustrative. Play it end to end, or turn on "Pause at each chapter" and click through it in a meeting.',
+        ],
+        parts: [
+          { label: 'The call', text: 'Public and breached data, a call as the CFO, and identity checks that pass.' },
+          { label: 'Into the directory', text: 'Entra ID mapped, SharePoint searched, then virtual desktops, more accounts and VPN.' },
+          { label: 'Taking the directory', text: 'A hidden VM, a domain controller powered off, NTDS.dit, vault secrets and admin roles.' },
+          { label: 'M&S, as reported', text: 'What was reported, what M&S said, and the gap nobody has explained.' },
+          { label: 'The help desk is a control', text: 'What a reset leaves behind, and what to change at the help desk.' },
+        ],
+      },
+      {
+        slug: 'midnight-blizzard',
+        title: "How Midnight Blizzard used OAuth apps to read Microsoft's email",
+        description:
+          "An animated walkthrough of the Midnight Blizzard attack Microsoft disclosed in January 2024. A password spray against a legacy test tenant, an old OAuth app with corporate access, new apps granted full_access_as_app, and the mailboxes they read.",
+        icon: 'mail',
+        badge: 'Explainer',
+        footnote: '5 parts, 20 chapters',
+        href: '/tools/midnight-blizzard/',
+        tags: ['identity', 'entra-id', 'microsoft365'],
+        explainer: 'midnight-blizzard',
+        about: [
+          'Midnight Blizzard got into Microsoft through a forgotten door. A legacy, non-production test tenant had an account with no MFA, and a test OAuth app in that tenant still had elevated access to the corporate environment. From there the attackers stopped acting as a person and started acting as an app.',
+          "This explainer follows the chain from a low and slow password spray through residential proxies, to the test app, to new OAuth apps granted the Exchange Online full_access_as_app role, to the senior leadership, cybersecurity and legal mailboxes they read. Then it shows what a password reset would leave behind, and what Microsoft and Wiz suggest checking.",
+          "Sources are Microsoft's MSRC post (19 January 2024), Microsoft Threat Intelligence's guidance for responders (25 January 2024) and Wiz's analysis (8 February 2024). Where a step is Wiz's reconstruction rather than Microsoft's account, the explainer says so. Play it end to end, or turn on \"Pause at each chapter\" and click through it in a meeting.",
+        ],
+        parts: [
+          { label: 'A forgotten test tenant', text: 'An account with no MFA, and a password spray through residential proxies.' },
+          { label: 'An app with a way in', text: 'An old test OAuth app with elevated access to the corporate environment.' },
+          { label: 'More apps, more access', text: 'New OAuth apps, a user to grant consent, and full_access_as_app.' },
+          { label: 'Reading the email', text: 'Senior leadership, cybersecurity and legal mailboxes, and what they were after.' },
+          { label: 'What a reset leaves', text: 'Apps, secrets and grants outlive the password, and what to check.' },
+        ],
+      },
+    ],
+  },
 ];
 
 export const allTools = toolCategories.flatMap((category) => category.tools.map((tool) => ({ tool, category })));

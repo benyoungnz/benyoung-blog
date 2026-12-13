@@ -277,7 +277,7 @@ function dayBars(t,a,o={}){if(a<=0)return;const n=o.n||3;
     text(v.toLocaleString('en-NZ'),x+CH.bw/2,CH.base-hh-14,22,C.ink,700,'center',ba);
     text(d,x+CH.bw/2,CH.base+30,17,C.muted,600,'center',ba);
     if(i===2)text('to containment',x+CH.bw/2,CH.base+52,14,C.muted,400,'center',ba);
-    if(i===4)text('to 20:00 UTC',x+CH.bw/2,CH.base+52,14,C.muted,400,'center',ba);});
+    if(i===4)text('to 20:06 UTC',x+CH.bw/2,CH.base+52,14,C.muted,400,'center',ba);});
   if(n>3){const x=CH.x0+3*(CH.bw+CH.gap)-CH.gap/2;const pa=a*prog(t,o.in||0,(o.in||0)+.6);
     drawEdge(x,CH.base,x,CH.base-CH.h-30,C.green,2.5,pa);text('Patched 11 Dec',x-8,CH.base-CH.h-14,14,C.green,600,'right',pa);}}
 

@@ -99,14 +99,14 @@ const clip = Boolean(from);
   .xp--clip .xp__icon--primary { width: 40px; height: 40px; }
   .xp--clip .xp__now { margin-left: var(--s-1); }
 
-  .xp__stage { position: relative; overflow: hidden; border-radius: var(--r-lg); background: #0a1b26; cursor: pointer; box-shadow: var(--shadow-card); }
+  .xp__stage { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); cursor: pointer; box-shadow: var(--shadow-card); }
   .xp__stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-  .xp__poster { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--s-2); padding: var(--s-6); text-align: center; color: #e8eef2; background: radial-gradient(ellipse at center, rgb(10 27 38 / 0.82), rgb(10 27 38 / 0.96)); transition: opacity 300ms var(--ease); }
+  .xp__poster { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--s-2); padding: var(--s-6); text-align: center; color: var(--ink); background: radial-gradient(ellipse at center, rgb(245 248 244 / 0.86), rgb(245 248 244 / 0.97)); backdrop-filter: blur(2px); transition: opacity 300ms var(--ease); }
   .xp__poster strong { font-family: var(--font-display); font-size: clamp(1.125rem, 4cqi, 2rem); line-height: var(--lh-snug); }
-  .xp__poster span:not(.xp__poster-play) { font-size: clamp(0.8125rem, 2cqi, 1.0625rem); color: #b9c8d2; }
-  .xp__poster small { margin-top: var(--s-1); font-size: var(--fs-xs); color: #8fa3b3; }
-  .xp__poster-play { display: grid; place-items: center; width: clamp(48px, 9cqi, 72px); aspect-ratio: 1; margin-bottom: var(--s-2); border-radius: 50%; background: #00b336; transition: transform var(--dur) var(--ease); }
-  .xp__poster-play svg { width: 45%; fill: #04140a; transform: translateX(6%); }
+  .xp__poster span:not(.xp__poster-play) { font-size: clamp(0.8125rem, 2cqi, 1.0625rem); color: var(--ink-2); }
+  .xp__poster small { margin-top: var(--s-1); font-size: var(--fs-xs); color: var(--ink-3); }
+  .xp__poster-play { display: grid; place-items: center; width: clamp(48px, 9cqi, 72px); aspect-ratio: 1; margin-bottom: var(--s-2); border-radius: 50%; background: var(--mint); box-shadow: 0 6px 18px rgb(18 32 26 / 0.12); transition: transform var(--dur) var(--ease); }
+  .xp__poster-play svg { width: 45%; fill: var(--ink); transform: translateX(6%); }
   .xp__stage:hover .xp__poster-play { transform: scale(1.06); }
   .is-started .xp__poster { opacity: 0; pointer-events: none; }
   @container (max-width: 560px) {

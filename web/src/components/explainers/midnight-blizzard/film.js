@@ -7,11 +7,12 @@
 
 export default function createFilm(ctx) {
 const W=1600,H=900;
-const C={bg:'#0A1B26',grid:'rgba(143,163,179,0.07)',ink:'#E8EEF2',muted:'#8FA3B3',node:'#5F7687',nodeHi:'#B9C8D2',
-  green:'#00B336',red:'#FF4D4F',amber:'#F2B23A',purple:'#8E7CE8',teal:'#2BB5B0',sky:'#4EA8DE',panel:'#10283A',panelLine:'#24414F',
-  tile:'#1A3443',active:'#2F5568'};
+const C={bg:'#F5F8F4',grid:'rgba(18,32,26,0.05)',ink:'#12201A',muted:'#5F6E66',node:'#9AA69F',nodeHi:'#3B4A42',
+  green:'#0B7A3A',red:'#BF3A1F',amber:'#9A5200',purple:'#5636C8',teal:'#456251',sky:'#1B5FB0',panel:'#FFFFFF',panelLine:'#C5D0C4',
+  tile:'#EBF1EA',active:'#C5D0C4'};
 const FONT='"Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif';
 const MONO='"JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace';
+const DISPLAY='"Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -28,7 +29,7 @@ function pill(label,x,y,bg,fg,alpha,size=17){if(alpha<=0)return 0;const w=textW(
 const pillC=(label,cx,y,bg,fg,alpha,size=17)=>pill(label,cx-(textW(label,size,600)+24)/2,y,bg,fg,alpha,size);
 function panel(x,y,w,h,alpha,o={}){if(alpha<=0)return;ctx.globalAlpha=alpha;rrect(x,y,w,h,o.r??14);ctx.fillStyle=o.fill||C.panel;ctx.fill();ctx.strokeStyle=o.stroke||C.panelLine;ctx.lineWidth=o.lw||1.5;if(o.dash)ctx.setLineDash([6,6]);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;}
 let CAPHOLD=false; // presenter mode: each message holds until the next one starts
-function caption(t,list){list.forEach(([a,b,s],i)=>{let al;if(CAPHOLD){const na=i+1<list.length?list[i+1][0]:1e9;al=t<na?prog(t,a,a+.8):1-prog(t,na,na+.4);}else al=win(t,a,b,.8);if(al>0){const dy=(1-prog(t,a,a+.8))*10;text(s,800,118+dy,42,C.ink,600,'center',al);}});}
+function caption(t,list){list.forEach(([a,b,s],i)=>{let al;if(CAPHOLD){const na=i+1<list.length?list[i+1][0]:1e9;al=t<na?prog(t,a,a+.8):1-prog(t,na,na+.4);}else al=win(t,a,b,.8);if(al>0){const dy=(1-prog(t,a,a+.8))*10;text(s,800,118+dy,44,C.ink,650,'center',al,DISPLAY);}});}
 function backdrop(){ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);ctx.strokeStyle=C.grid;ctx.lineWidth=1;for(let x=0;x<=W;x+=50){ctx.beginPath();ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H);ctx.stroke();}for(let y=0;y<=H;y+=50){ctx.beginPath();ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5);ctx.stroke();}}
 function agentGlyph(x,y,s,stroke,fill,alpha){if(alpha<=0)return;ctx.globalAlpha=alpha;rrect(x-s,y-s,s*2,s*2,s*.45);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=2.5;ctx.stroke();
   ctx.beginPath();ctx.moveTo(x,y-s*.5);ctx.lineTo(x+s*.16,y-s*.16);ctx.lineTo(x+s*.5,y);ctx.lineTo(x+s*.16,y+s*.16);ctx.lineTo(x,y+s*.5);ctx.lineTo(x-s*.16,y+s*.16);ctx.lineTo(x-s*.5,y);ctx.lineTo(x-s*.16,y-s*.16);ctx.closePath();ctx.fillStyle=stroke;ctx.fill();ctx.globalAlpha=1;}
@@ -68,7 +69,7 @@ function certGlyph(x,y,s,col,fill,alpha){if(alpha<=0)return;ctx.globalAlpha=alph
   ctx.fillStyle=col;ctx.fillRect(x-s*.7,y-s*.4,s*.9,2.5);ctx.fillRect(x-s*.7,y-s*.1,s*.7,2.5);ctx.beginPath();ctx.arc(x+s*.5,y+s*.25,s*.28,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
 function phoneGlyph(x,y,s,col,fill,alpha){if(alpha<=0)return;ctx.globalAlpha=alpha;rrect(x-s*.5,y-s*.85,s,s*1.7,4);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();
   ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y+s*.6,2,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
-function attacker(x,y,alpha,label=false){if(alpha<=0)return;personGlyph(x,y,18,C.red,'#2A0A0B',alpha);if(label)pillC('Storm-0501',x,y-30,C.red,'#2A0A0B',alpha,13);}
+function attacker(x,y,alpha,label=false){if(alpha<=0)return;personGlyph(x,y,18,C.red,'#FFDCD2',alpha);if(label)pillC('Storm-0501',x,y-30,C.red,'#FFDCD2',alpha,13);}
 // eased movement through [time, x, y] keyframes
 function path(t,kf){if(t<=kf[0][0])return[kf[0][1],kf[0][2]];for(let i=0;i<kf.length-1;i++){const[a,x1,y1]=kf[i],[b,x2,y2]=kf[i+1];if(t<b){const u=ease(clamp((t-a)/(b-a),0,1));return[lerp(x1,x2,u),lerp(y1,y2,u)];}}const l=kf[kf.length-1];return[l[1],l[2]];}
 // a point u (0..1) along a polyline
@@ -76,7 +77,7 @@ function along(pts,u){const seg=[];let tot=0;for(let i=0;i<pts.length-1;i++){con
   let d=clamp(u,0,1)*tot;for(let i=0;i<seg.length;i++){if(d<=seg[i]||i===seg.length-1){const k=seg[i]?d/seg[i]:0;return[lerp(pts[i][0],pts[i+1][0],k),lerp(pts[i][1],pts[i+1][1],k)];}d-=seg[i];}}
 function polyline(pts,col,lw,alpha,dash=null){if(alpha<=0)return;ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.lineWidth=lw;if(dash)ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;}
 function beam(x,top,h,col,label,alpha){if(alpha<=0)return;ctx.globalAlpha=alpha*.35;ctx.fillStyle=col;ctx.fillRect(x-5,top,10,h);ctx.globalAlpha=alpha;ctx.fillRect(x-1.5,top,3,h);ctx.globalAlpha=1;
-  pillC(label,x,top-8,col,'#1A0A05',alpha,13);}
+  pillC(label,x,top-8,col,'#FFFFFF',alpha,13);}
 
 function appGlyph(x,y,s,stroke,fill,alpha){if(alpha<=0)return;ctx.globalAlpha=alpha;rrect(x-s,y-s,s*2,s*2,s*.35);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=2.5;ctx.stroke();
   ctx.fillStyle=stroke;const q=s*.32,g=s*.12;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{rrect(x+a*(q/2+g)-q/2,y+b*(q/2+g)-q/2,q,q,2);ctx.fill();});ctx.globalAlpha=1;}
@@ -97,21 +98,21 @@ const NEWU=[1450,740];
 function stage(t,o={}){
   const a=o.a??1,ta=o.test??a,ca=o.corp??a;
   // attacker and proxies
-  personGlyph(ATT[0],ATT[1],26,C.red,'#2A0A0B',o.att??a);text('Midnight Blizzard',ATT[0],ATT[1]+52,14,C.red,700,'center',o.att??a);
+  personGlyph(ATT[0],ATT[1],26,C.red,'#FFDCD2',o.att??a);text('Midnight Blizzard',ATT[0],ATT[1]+52,14,C.red,700,'center',o.att??a);
   const pa=o.prox??0;PROX.forEach(p=>houseGlyph(p[0],p[1],16,C.amber,pa));text('Residential proxies',290,250,13,C.amber,600,'center',pa);
   // test tenant
-  panel(TEST.x,TEST.y,TEST.w,TEST.h,ta,{fill:'#161E3A',stroke:'#2E2F5A'});text('Legacy test tenant',TEST.x+22,TEST.y+36,18,'#C9C2F5',700,'left',ta);
-  pill('Non-production',TEST.x+22,TEST.y+72,'#1C1838','#C9C2F5',ta,12);
-  ACC.forEach((p,i)=>{const own=i===WEAK&&(o.owned??0)>0;personGlyph(p[0],p[1],20,own?C.red:C.nodeHi,own?'#2A0A0B':'#16303F',ta);
-    if(i!==WEAK)lockGlyph(p[0]+18,p[1]-16,10,C.green,ta);else pillC('No MFA',p[0],p[1]+46,C.red,'#2A0A0B',ta*(o.noMfa??1),12);});
+  panel(TEST.x,TEST.y,TEST.w,TEST.h,ta,{fill:'#E6DEFE',stroke:'#C9B9FB'});text('Legacy test tenant',TEST.x+22,TEST.y+36,18,'#5636C8',700,'left',ta);
+  pill('Non-production',TEST.x+22,TEST.y+72,'#E6DEFE','#5636C8',ta,12);
+  ACC.forEach((p,i)=>{const own=i===WEAK&&(o.owned??0)>0;personGlyph(p[0],p[1],20,own?C.red:C.nodeHi,own?'#FFDCD2':'#F5F8F4',ta);
+    if(i!==WEAK)lockGlyph(p[0]+18,p[1]-16,10,C.green,ta);else pillC('No MFA',p[0],p[1]+46,C.red,'#FFDCD2',ta*(o.noMfa??1),12);});
   const tapp=o.tapp??ta;const taCol=(o.appOwned??0)>0?C.red:C.purple;
-  appGlyph(TAPP[0],TAPP[1],26,taCol,(o.appOwned??0)>0?'#2A0A0B':'#1C1838',tapp);text('Test OAuth app',TAPP[0],TAPP[1]+50,15,C.ink,600,'center',tapp);
+  appGlyph(TAPP[0],TAPP[1],26,taCol,(o.appOwned??0)>0?'#FFDCD2':'#E6DEFE',tapp);text('Test OAuth app',TAPP[0],TAPP[1]+50,15,C.ink,600,'center',tapp);
   // corporate tenant
-  panel(CORP.x,CORP.y,CORP.w,CORP.h,ca,{fill:'#11293A'});text('Microsoft corporate tenant',CORP.x+22,CORP.y+36,18,C.ink,700,'left',ca);
+  panel(CORP.x,CORP.y,CORP.w,CORP.h,ca,{fill:'#EBF1EA'});text('Microsoft corporate tenant',CORP.x+22,CORP.y+36,18,C.ink,700,'left',ca);
   text('Exchange Online',CORP.x+22,CORP.y+86,14,C.muted,600,'left',ca);
   const hit=o.hit??0;
   MBX.forEach((p,i)=>{const h=HIT.find(x=>x.i===i);const red=h&&hit>0;const glow=o.all??0;
-    mailGlyph(p[0],p[1],16,red?C.red:glow>0?C.amber:C.nodeHi,ca*(red?1:1-.35*hit),red?'#2A0A0B':null);});
+    mailGlyph(p[0],p[1],16,red?C.red:glow>0?C.amber:C.nodeHi,ca*(red?1:1-.35*hit),red?'#FFDCD2':null);});
   // the bridge from the test app into the corporate tenant
   const ba=o.bridge??0;if(ba>0){drawEdge(TAPP[0]+30,TAPP[1],CORP.x-4,TAPP[1],C.purple,3,ba,o.bridgeP??1);if((o.bridgeP??1)>=1)arrowHead(CORP.x-2,TAPP[1],0,C.purple,ba);
     text('Elevated access',950,TAPP[1]-14,14,C.purple,700,'center',ba);}
@@ -132,7 +133,7 @@ F1.render=function(t){
   const sa=win(t,12.4,26,.4);
   text('A few tries per account, spread out',TEST.x+TEST.w/2,500,15,C.amber,600,'center',sa);
   ring(ACC[WEAK][0],ACC[WEAK][1],30,C.red,prog(t,26.2,26.8));
-  pillC('Signed in',ACC[WEAK][0],ACC[WEAK][1]-40,C.red,'#2A0A0B',prog(t,26.6,27.2),13);
+  pillC('Signed in',ACC[WEAK][0],ACC[WEAK][1]-40,C.red,'#FFDCD2',prog(t,26.6,27.2),13);
   caption(t,[[.4,6.6,'Late November 2023. A legacy test tenant.'],[6.8,12,'One of its accounts had no MFA.'],[12.2,20,'A password spray, a few tries per account.'],
     [20.2,26,'Through residential proxies, so no bad IPs to block.'],[26.2,34,'One guess works.']]);
 };
@@ -149,11 +150,11 @@ F2.render=function(t){
   // a new credential on the app (Wiz's reconstruction)
   const ka=prog(t,20.4,21);keyGlyph(TAPP[0]+48,TAPP[1]-30,16,C.red,ka);
   const wa=win(t,20.4,27.4,.4);
-  if(wa>0){panel(TEST.x+20,700,TEST.w-40,90,wa,{fill:'#07141C',stroke:C.amber});text("Wiz's reconstruction",TEST.x+40,728,13,C.amber,700,'left',wa);
+  if(wa>0){panel(TEST.x+20,700,TEST.w-40,90,wa,{fill:'#FFFFFF',stroke:C.amber});text("Wiz's reconstruction",TEST.x+40,728,13,C.amber,700,'left',wa);
     wrapText('Add a secret to the app, then sign in as the app with it.',TEST.x+40,758,TEST.w-80,16,500,C.ink,wa,22);}
   // acting as an app: a token across the bridge
-  if(t>27.4){const u=frac((t-27.4)/2.2);const x=lerp(TAPP[0]+40,CORP.x-20,u);panel(x-44,TAPP[1]+18,88,26,1,{fill:'#2A0A0B',stroke:C.red,r:8});mono('app token',x,TAPP[1]+36,12,C.red,700,'center',1);}
-  pillC('Signs in with a secret. No MFA prompt.',950,TAPP[1]+92,C.red,'#2A0A0B',prog(t,28.4,29),13);
+  if(t>27.4){const u=frac((t-27.4)/2.2);const x=lerp(TAPP[0]+40,CORP.x-20,u);panel(x-44,TAPP[1]+18,88,26,1,{fill:'#FFDCD2',stroke:C.red,r:8});mono('app token',x,TAPP[1]+36,12,C.red,700,'center',1);}
+  pillC('Signs in with a secret. No MFA prompt.',950,TAPP[1]+92,C.red,'#FFDCD2',prog(t,28.4,29),13);
   caption(t,[[.4,6.4,'In the test tenant, an old OAuth test app.'],[6.6,13,'It had elevated access to the corporate environment.'],[13.2,20.2,'From that account, they took control of the app.'],
     [20.4,27.2,'Wiz reconstructs how: a new secret on the app.'],[27.4,36,'Now they act as an app, not a person.']]);
 };
@@ -166,21 +167,21 @@ F3.render=function(t){
   const glow=win(t,22.4,30,.5);
   stage(t,{prox:.5,owned:1,bridge:1,appOwned:1,all:glow});
   // new OAuth apps
-  BAD.forEach((p,i)=>appGlyph(p[0],p[1],22,C.red,'#2A0A0B',prog(t,.6+i*.6,1.2+i*.6)));
+  BAD.forEach((p,i)=>appGlyph(p[0],p[1],22,C.red,'#FFDCD2',prog(t,.6+i*.6,1.2+i*.6)));
   text('New OAuth apps',950,250,15,C.red,700,'center',prog(t,1.4,2));
   text("Microsoft didn't say which tenant",950,546,12,C.muted,500,'center',win(t,2.4,7,.4));
   // a user to consent
-  const ua=prog(t,7.4,8);personGlyph(NEWU[0],NEWU[1],22,C.red,'#2A0A0B',ua);pillC('New user',NEWU[0],NEWU[1]-36,C.red,'#2A0A0B',ua,12);
+  const ua=prog(t,7.4,8);personGlyph(NEWU[0],NEWU[1],22,C.red,'#FFDCD2',ua);pillC('New user',NEWU[0],NEWU[1]-36,C.red,'#FFDCD2',ua,12);
   BAD.forEach((p,i)=>drawEdge(NEWU[0]-20,NEWU[1]-10,p[0]+26,p[1]+6,C.red,1.5,win(t,9.6,14.4,.4)*.7,prog(t,9.6+i*.3,10.8+i*.3),.08,[4,5]));
-  pillC('Consent',1180,640,C.red,'#2A0A0B',win(t,10.4,14.4,.4),12);
+  pillC('Consent',1180,640,C.red,'#FFDCD2',win(t,10.4,14.4,.4),12);
   // the role
   BAD.forEach((p,i)=>{const s=14.6+i*.6;const u=clamp((t-s)/1.4,0,1);if(u>0&&u<1){const x=lerp(TAPP[0]+20,p[0],ease(u)),y=lerp(TAPP[1]-30,p[1],ease(u));circle(x,y,7,C.amber,null,0,1);}
-    if(t>s+1.4)pillC('full_access_as_app',p[0],p[1]+50,'#2A2410',C.amber,prog(t,s+1.4,s+1.8),12);});
+    if(t>s+1.4)pillC('full_access_as_app',p[0],p[1]+50,'#FFE9C9',C.amber,prog(t,s+1.4,s+1.8),12);});
   drawEdge(TAPP[0]+20,TAPP[1]-30,BAD[2][0]-20,BAD[2][1]+20,C.amber,1.5,win(t,14.4,21,.4)*.6,1,0,[4,5]);
   // what the role means
   BAD.forEach(p=>drawEdge(p[0]+24,p[1],CORP.x+30,p[1]+20,C.amber,2,glow*.7,prog(t,22.4,23.6)));
   const ra=win(t,22.6,40,.5);
-  if(ra>0){panel(60,600,330,200,ra,{fill:'#07141C',stroke:C.amber});mono('full_access_as_app',82,636,16,C.amber,700,'left',ra);
+  if(ra>0){panel(60,600,330,200,ra,{fill:'#FFFFFF',stroke:C.amber});mono('full_access_as_app',82,636,16,C.amber,700,'left',ra);
     wrapText('An Office 365 Exchange Online app role. Mailbox access through EWS, as the app.',82,670,286,16,500,C.ink,ra,22);
     text('Needs admin consent.',82,770,15,C.muted,600,'left',prog(t,25,25.6)*ra);}
   caption(t,[[.4,7.2,'They created more OAuth apps.'],[7.4,14.2,'And a new user in the corporate tenant, to grant consent.'],[14.4,22.2,'The test app gave them full_access_as_app.'],
@@ -194,17 +195,17 @@ F4.render=function(t){
   backdrop();
   const hit=prog(t,.8,1.6);
   stage(t,{prox:.5,owned:1,bridge:1,appOwned:1,hit});
-  BAD.forEach(p=>{appGlyph(p[0],p[1],22,C.red,'#2A0A0B',1);});
+  BAD.forEach(p=>{appGlyph(p[0],p[1],22,C.red,'#FFDCD2',1);});
   HIT.forEach((h,k)=>{const p=MBX[h.i];ring(p[0],p[1],24,C.red,hit,t*.6+k*.25);
     const la=prog(t,6.4+k*.6,7+k*.6);const y=620+k*32;circle(1140,y-5,5,C.red,null,0,la);text(h.l,1156,y,16,C.ink,500,'left',la);});
   // email and attachments out
   if(t>13.2){HIT.forEach((h,k)=>{const p=MBX[h.i];const b=BAD[k%3];const u=frac((t-13.2)*.5+k/4);const x=lerp(p[0]-16,b[0]+24,u),y=lerp(p[1],b[1],u);
-    mailGlyph(x,y,9,C.red,Math.min(1,u*5,(1-u)*5),'#2A0A0B');});
+    mailGlyph(x,y,9,C.red,Math.min(1,u*5,(1-u)*5),'#FFDCD2');});
     drawEdge(BAD[0][0]-10,BAD[0][1]-28,ATT[0]+10,ATT[1]-34,C.red,2,prog(t,13.6,14.4)*.6,prog(t,13.6,15),.22,[6,6]);
-    pillC('Emails and attachments',560,174,C.red,'#2A0A0B',prog(t,14.4,15),13);}
+    pillC('Emails and attachments',560,174,C.red,'#FFDCD2',prog(t,14.4,15),13);}
   // what they were after
   const oa=prog(t,20.4,21);
-  if(oa>0){panel(60,640,330,150,oa,{fill:'#07141C',stroke:C.red});text('What they were after',82,674,13,C.muted,600,'left',oa);
+  if(oa>0){panel(60,640,330,150,oa,{fill:'#FFFFFF',stroke:C.red});text('What they were after',82,674,13,C.muted,600,'left',oa);
     wrapText('Information about Midnight Blizzard itself',82,712,286,20,700,C.ink,oa,27);}
   // timeline
   const tl=prog(t,27.4,28);
@@ -234,17 +235,17 @@ F5.render=function(t){
   if(out<1)LEFT.forEach((c,i)=>{const col=i%3,row=Math.floor(i/3);const x=CX5+col*(CW5+30),y=220+row*(CH5+24);
     const ap=prog(t,.4+i*.2,1+i*.2)*(1-out);if(ap<=0)return;
     const red=prog(t,2.6+i*.5,3+i*.5);const fixed=c.fixed&&t>10.8;const after=prog(t,12.4+i*.5,12.9+i*.5);
-    panel(x,y,CW5,CH5,ap,{fill:fixed?'#0E2A1C':red>.5?'#2A0F12':C.panel,stroke:fixed?C.green:red>.5?C.red:C.panelLine,lw:red>.5||fixed?2.5:1.5});
+    panel(x,y,CW5,CH5,ap,{fill:fixed?'#D3FBDD':red>.5?'#FFDCD2':C.panel,stroke:fixed?C.green:red>.5?C.red:C.panelLine,lw:red>.5||fixed?2.5:1.5});
     if(c.t==='full_access_as_app')mono(c.t,x+22,y+42,19,C.ink,700,'left',ap);else text(c.t,x+22,y+42,20,C.ink,700,'left',ap);
     text(c.s,x+22,y+72,16,C.muted,400,'left',ap);
     if(fixed){check(x+24,y+CH5-34,16,C.green,ap,prog(t,10.8,11.4));text(c.after,x+52,y+CH5-22,17,C.green,700,'left',ap);}
     else if(!c.fixed)text(c.after,x+22,y+CH5-22,17,C.red,700,'left',after*ap);});
   const ba=prog(t,7.8,8.4)*(1-out);
-  if(ba>0){const x=CX5,y=600,w=3*CW5+60,h=70;panel(x,y,w,h,ba,{fill:'#0E2A1C',stroke:C.green});
+  if(ba>0){const x=CX5,y=600,w=3*CW5+60,h=70;panel(x,y,w,h,ba,{fill:'#D3FBDD',stroke:C.green});
     ctx.save();rrect(x,y,w,h,14);ctx.clip();ctx.globalAlpha=ba*.35;ctx.fillStyle=C.green;ctx.fillRect(x,y,w*sweep,h);ctx.restore();ctx.globalAlpha=1;
     text('Reset the password and revoke sessions',x+w/2,y+44,24,C.ink,700,'center',ba);}
   const la=prog(t,18.4,19.2);
-  if(la>0){panel(250,200,1100,600,la,{stroke:C.purple,lw:2});appGlyph(316,268,22,C.purple,'#1C1838',la);text('Treat apps as identities',360,280,28,C.ink,700,'left',la);
+  if(la>0){panel(250,200,1100,600,la,{stroke:C.purple,lw:2});appGlyph(316,268,22,C.purple,'#E6DEFE',la);text('Treat apps as identities',360,280,28,C.ink,700,'left',la);
     CTRL.forEach((s,i)=>{const a=prog(t,19.8+i*1.5,20.4+i*1.5);const y=370+i*68;check(300,y-12,20,C.purple,a,a);text(s,340,y,22,C.ink,500,'left',a);});}
   caption(t,[[.4,7.6,'Everything Midnight Blizzard left in place.'],[7.8,12.2,'Reset the account they guessed.'],[12.4,17.2,'The apps, secrets and grants all stay.'],
     [17.4,29,'Microsoft and Wiz both point at the apps.'],[29.2,42,'App permissions outlive every password reset.']]);
@@ -253,25 +254,25 @@ F5.beats=[[0,'What they left'],[7.8,'Reset one account'],[17.4,'What to check']]
 
 /* ---------------- Summary: loops as an outro ---------------- */
 const F6={dur:9};
-function vizDoor(cx,cy,t,ap){const c=t%6;[-80,0,80].forEach((dx,i)=>{personGlyph(cx+dx,cy,20,i===2&&c>2.4&&c<5.4?C.red:C.nodeHi,'#16303F',ap);if(i<2)lockGlyph(cx+dx+16,cy-16,9,C.green,ap);});
+function vizDoor(cx,cy,t,ap){const c=t%6;[-80,0,80].forEach((dx,i)=>{personGlyph(cx+dx,cy,20,i===2&&c>2.4&&c<5.4?C.red:C.nodeHi,'#F5F8F4',ap);if(i<2)lockGlyph(cx+dx+16,cy-16,9,C.green,ap);});
   const u=clamp((c-.6)/1.6,0,1);if(u>0&&u<1)circle(lerp(cx-160,cx+60,u),cy-40+Math.sin(u*Math.PI)*-10,6,C.red,null,0,ap);}
-function vizApp(cx,cy,t,ap){const c=t%6;appGlyph(cx-80,cy,24,c>1.4?C.red:C.purple,c>1.4?'#2A0A0B':'#1C1838',ap);keyGlyph(cx-80+36,cy-26,12,C.red,ap*prog(c,.8,1.2)*(1-prog(c,5.2,5.8)));
-  [-40,0,40].forEach((dy,i)=>appGlyph(cx+90,cy+dy,13,C.red,'#2A0A0B',ap*prog(c,2+i*.4,2.4+i*.4)*(1-prog(c,5.2,5.8))));}
-function vizMail(cx,cy,t,ap){const c=t%6;for(let r=0;r<3;r++)for(let k=0;k<5;k++){const hit=(r*5+k)%6===1;mailGlyph(cx-120+k*60,cy-50+r*50,15,hit&&c>1?C.red:C.nodeHi,ap,hit&&c>1?'#2A0A0B':null);}}
+function vizApp(cx,cy,t,ap){const c=t%6;appGlyph(cx-80,cy,24,c>1.4?C.red:C.purple,c>1.4?'#FFDCD2':'#E6DEFE',ap);keyGlyph(cx-80+36,cy-26,12,C.red,ap*prog(c,.8,1.2)*(1-prog(c,5.2,5.8)));
+  [-40,0,40].forEach((dy,i)=>appGlyph(cx+90,cy+dy,13,C.red,'#FFDCD2',ap*prog(c,2+i*.4,2.4+i*.4)*(1-prog(c,5.2,5.8))));}
+function vizMail(cx,cy,t,ap){const c=t%6;for(let r=0;r<3;r++)for(let k=0;k<5;k++){const hit=(r*5+k)%6===1;mailGlyph(cx-120+k*60,cy-50+r*50,15,hit&&c>1?C.red:C.nodeHi,ap,hit&&c>1?'#FFDCD2':null);}}
 F6.render=function(t){backdrop();
   const cards=[{x:130,title:'A forgotten door',lines:['Legacy test tenant, no MFA','Low and slow password spray','Residential proxies']},
     {x:590,title:'Become an app',lines:['Old test app, corporate access','New apps, a user to consent','full_access_as_app']},
     {x:1050,title:'Read the mail',lines:['Leadership, security, legal','Emails and attachments taken','Detected weeks later']}];
   cards.forEach((c,k)=>{const ap=prog(t,.6+k*.5,1.4+k*.5);if(ap<=0)return;const dy=(1-ap)*16;const x=c.x,y=196+dy,w=420,h=448;const cx=x+w/2;
     panel(x,y,w,h,ap,{lw:1.5});
-    ctx.save();rrect(x+20,y+20,w-40,220,12);ctx.clip();ctx.globalAlpha=ap;ctx.fillStyle='#0C2130';ctx.fillRect(x+20,y+20,w-40,220);ctx.globalAlpha=1;
+    ctx.save();rrect(x+20,y+20,w-40,220,12);ctx.clip();ctx.globalAlpha=ap;ctx.fillStyle='#EBF1EA';ctx.fillRect(x+20,y+20,w-40,220);ctx.globalAlpha=1;
     if(k===0)vizDoor(cx,y+140,t,ap);else if(k===1)vizApp(cx,y+130,t,ap);else vizMail(cx,y+130,t,ap);
     ctx.restore();
-    text(c.title,x+28,y+290,26,C.ink,700,'left',ap);
+    text(c.title,x+28,y+290,28,C.ink,700,'left',ap,DISPLAY);
     c.lines.forEach((l,i)=>{const ly=y+334+i*34;circle(x+36,ly-6,4,C.red,null,0,ap);text(l,x+56,ly,17,C.muted,400,'left',ap);});});
   const fb=prog(t,2.2,3);
   if(fb>0){const x=130,y=672,w=1340,h=84;
-    ctx.globalAlpha=fb;rrect(x,y,w,h,14);ctx.fillStyle='#2A0F12';ctx.fill();ctx.strokeStyle=C.red;ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;
+    ctx.globalAlpha=fb;rrect(x,y,w,h,14);ctx.fillStyle='#FFDCD2';ctx.fill();ctx.strokeStyle=C.red;ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;
     text("Midnight Blizzard, from Microsoft's January 2024 disclosures and Wiz's analysis",800,y+52,26,C.ink,700,'center',fb);}
   caption(t,[[.3,1e9,'Apps are identities too.']]);
 };

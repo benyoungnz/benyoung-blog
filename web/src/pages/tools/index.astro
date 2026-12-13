@@ -35,7 +35,7 @@ const count = allTools.length;
   </SplitHero>
 
   <Section aria-labelledby="pick">
-    <SectionHeading id="pick" eyebrow="All tools" title="Pick a tool" lede="Grouped by topic. Veeam Intelligent ResOps for Microsoft 365, AI more broadly, and identity attacks." />
+    <SectionHeading id="pick" eyebrow="All tools" title="Pick a tool" lede="Grouped by topic. Veeam Intelligent ResOps for Microsoft 365, AI more broadly, identity attacks, cryptography and security incidents." />
     {toolCategories.length > 1 && <CategoryNav categories={toolCategories} />}
     <div class="cats">
       {toolCategories.map((c, i) => <ToolCategory category={c} index={i + 1} />)}

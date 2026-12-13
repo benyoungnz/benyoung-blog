@@ -8,11 +8,12 @@
 
 export default function createFilm(ctx) {
 const W=1600,H=900;
-const C={bg:'#0A1B26',grid:'rgba(143,163,179,0.07)',ink:'#E8EEF2',muted:'#8FA3B3',node:'#5F7687',nodeHi:'#B9C8D2',
-  green:'#00B336',red:'#FF4D4F',amber:'#F2B23A',purple:'#8E7CE8',teal:'#2BB5B0',sky:'#4EA8DE',panel:'#10283A',panelLine:'#24414F',
-  tile:'#1A3443',active:'#2F5568'};
+const C={bg:'#F5F8F4',grid:'rgba(18,32,26,0.05)',ink:'#12201A',muted:'#5F6E66',node:'#9AA69F',nodeHi:'#3B4A42',
+  green:'#0B7A3A',red:'#BF3A1F',amber:'#9A5200',purple:'#5636C8',teal:'#456251',sky:'#1B5FB0',panel:'#FFFFFF',panelLine:'#C5D0C4',
+  tile:'#EBF1EA',active:'#C5D0C4'};
 const FONT='"Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif';
 const MONO='"JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace';
+const DISPLAY='"Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -29,7 +30,7 @@ function pill(label,x,y,bg,fg,alpha,size=17){if(alpha<=0)return 0;const w=textW(
 const pillC=(label,cx,y,bg,fg,alpha,size=17)=>pill(label,cx-(textW(label,size,600)+24)/2,y,bg,fg,alpha,size);
 function panel(x,y,w,h,alpha,o={}){if(alpha<=0)return;ctx.globalAlpha=alpha;rrect(x,y,w,h,o.r??14);ctx.fillStyle=o.fill||C.panel;ctx.fill();ctx.strokeStyle=o.stroke||C.panelLine;ctx.lineWidth=o.lw||1.5;if(o.dash)ctx.setLineDash([6,6]);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;}
 let CAPHOLD=false; // presenter mode: each message holds until the next one starts
-function caption(t,list){list.forEach(([a,b,s],i)=>{let al;if(CAPHOLD){const na=i+1<list.length?list[i+1][0]:1e9;al=t<na?prog(t,a,a+.8):1-prog(t,na,na+.4);}else al=win(t,a,b,.8);if(al>0){const dy=(1-prog(t,a,a+.8))*10;text(s,800,118+dy,42,C.ink,600,'center',al);}});}
+function caption(t,list){list.forEach(([a,b,s],i)=>{let al;if(CAPHOLD){const na=i+1<list.length?list[i+1][0]:1e9;al=t<na?prog(t,a,a+.8):1-prog(t,na,na+.4);}else al=win(t,a,b,.8);if(al>0){const dy=(1-prog(t,a,a+.8))*10;text(s,800,118+dy,44,C.ink,650,'center',al,DISPLAY);}});}
 function backdrop(){ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);ctx.strokeStyle=C.grid;ctx.lineWidth=1;for(let x=0;x<=W;x+=50){ctx.beginPath();ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H);ctx.stroke();}for(let y=0;y<=H;y+=50){ctx.beginPath();ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5);ctx.stroke();}}
 function agentGlyph(x,y,s,stroke,fill,alpha){if(alpha<=0)return;ctx.globalAlpha=alpha;rrect(x-s,y-s,s*2,s*2,s*.45);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=2.5;ctx.stroke();
   ctx.beginPath();ctx.moveTo(x,y-s*.5);ctx.lineTo(x+s*.16,y-s*.16);ctx.lineTo(x+s*.5,y);ctx.lineTo(x+s*.16,y+s*.16);ctx.lineTo(x,y+s*.5);ctx.lineTo(x-s*.16,y+s*.16);ctx.lineTo(x-s*.5,y);ctx.lineTo(x-s*.16,y-s*.16);ctx.closePath();ctx.fillStyle=stroke;ctx.fill();ctx.globalAlpha=1;}
@@ -69,7 +70,7 @@ function certGlyph(x,y,s,col,fill,alpha){if(alpha<=0)return;ctx.globalAlpha=alph
   ctx.fillStyle=col;ctx.fillRect(x-s*.7,y-s*.4,s*.9,2.5);ctx.fillRect(x-s*.7,y-s*.1,s*.7,2.5);ctx.beginPath();ctx.arc(x+s*.5,y+s*.25,s*.28,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
 function phoneGlyph(x,y,s,col,fill,alpha){if(alpha<=0)return;ctx.globalAlpha=alpha;rrect(x-s*.5,y-s*.85,s,s*1.7,4);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();
   ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y+s*.6,2,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
-function attacker(x,y,alpha,label=false){if(alpha<=0)return;personGlyph(x,y,18,C.red,'#2A0A0B',alpha);if(label)pillC('Storm-0501',x,y-30,C.red,'#2A0A0B',alpha,13);}
+function attacker(x,y,alpha,label=false){if(alpha<=0)return;personGlyph(x,y,18,C.red,'#FFDCD2',alpha);if(label)pillC('Storm-0501',x,y-30,C.red,'#FFDCD2',alpha,13);}
 // eased movement through [time, x, y] keyframes
 function path(t,kf){if(t<=kf[0][0])return[kf[0][1],kf[0][2]];for(let i=0;i<kf.length-1;i++){const[a,x1,y1]=kf[i],[b,x2,y2]=kf[i+1];if(t<b){const u=ease(clamp((t-a)/(b-a),0,1));return[lerp(x1,x2,u),lerp(y1,y2,u)];}}const l=kf[kf.length-1];return[l[1],l[2]];}
 // a point u (0..1) along a polyline
@@ -77,16 +78,16 @@ function along(pts,u){const seg=[];let tot=0;for(let i=0;i<pts.length-1;i++){con
   let d=clamp(u,0,1)*tot;for(let i=0;i<seg.length;i++){if(d<=seg[i]||i===seg.length-1){const k=seg[i]?d/seg[i]:0;return[lerp(pts[i][0],pts[i+1][0],k),lerp(pts[i][1],pts[i+1][1],k)];}d-=seg[i];}}
 function polyline(pts,col,lw,alpha,dash=null){if(alpha<=0)return;ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.lineWidth=lw;if(dash)ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;}
 function beam(x,top,h,col,label,alpha){if(alpha<=0)return;ctx.globalAlpha=alpha*.35;ctx.fillStyle=col;ctx.fillRect(x-5,top,10,h);ctx.globalAlpha=alpha;ctx.fillRect(x-1.5,top,3,h);ctx.globalAlpha=1;
-  pillC(label,x,top-8,col,'#1A0A05',alpha,13);}
+  pillC(label,x,top-8,col,'#FFFFFF',alpha,13);}
 
-function bubble(x,y,w,h,hdr,body,alpha,o={}){if(alpha<=0)return;panel(x,y,w,h,alpha,{fill:o.fill||'#16303F',stroke:o.stroke,lw:2});
+function bubble(x,y,w,h,hdr,body,alpha,o={}){if(alpha<=0)return;panel(x,y,w,h,alpha,{fill:o.fill||'#F5F8F4',stroke:o.stroke,lw:2});
   text(hdr,x+20,y+30,14,o.hc||C.muted,600,'left',alpha);wrapText(body,x+20,y+62,w-40,20,600,C.ink,alpha,27);}
-function headsetAgent(x,y,r,alpha){personGlyph(x,y,r,C.teal,'#0E2A2C',alpha);if(alpha<=0)return;ctx.globalAlpha=alpha;ctx.strokeStyle=C.teal;ctx.lineWidth=3;
+function headsetAgent(x,y,r,alpha){personGlyph(x,y,r,C.teal,'#E3EBE5',alpha);if(alpha<=0)return;ctx.globalAlpha=alpha;ctx.strokeStyle=C.teal;ctx.lineWidth=3;
   ctx.beginPath();ctx.arc(x,y-r*.24,r*.5,Math.PI*1.05,Math.PI*1.95);ctx.stroke();ctx.beginPath();ctx.moveTo(x+r*.48,y-r*.1);ctx.quadraticCurveTo(x+r*.5,y+r*.25,x+r*.15,y+r*.22);ctx.stroke();ctx.globalAlpha=1;}
 function wave(x1,x2,y,col,alpha,phase){if(alpha<=0)return;ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();
   for(let x=x1;x<=x2;x+=4){const u=(x-x1)/(x2-x1);const env=Math.sin(u*Math.PI);const yy=y+Math.sin(x*.06-phase*6)*10*env*(.6+.4*Math.sin(x*.013+phase));x===x1?ctx.moveTo(x,yy):ctx.lineTo(x,yy);}ctx.stroke();ctx.globalAlpha=1;}
-function docCard(x,y,w,h,alpha,stroke){if(alpha<=0)return;ctx.globalAlpha=alpha;rrect(x,y,w,h,6);ctx.fillStyle='#132C3A';ctx.fill();ctx.strokeStyle=stroke||'#24414F';ctx.lineWidth=1.5;ctx.stroke();
-  ctx.fillStyle='rgba(185,200,210,.3)';for(let k=0;k<3;k++)ctx.fillRect(x+8,y+10+k*8,(w-16)*(k===2?.55:1),3);ctx.globalAlpha=1;}
+function docCard(x,y,w,h,alpha,stroke){if(alpha<=0)return;ctx.globalAlpha=alpha;rrect(x,y,w,h,6);ctx.fillStyle='#FFFFFF';ctx.fill();ctx.strokeStyle=stroke||'#C5D0C4';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle='rgba(59,74,66,.3)';for(let k=0;k<3;k++)ctx.fillRect(x+8,y+10+k*8,(w-16)*(k===2?.55:1),3);ctx.globalAlpha=1;}
 function mailGlyph(x,y,s,col,alpha){if(alpha<=0)return;ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.lineWidth=2;rrect(x-s,y-s*.65,s*2,s*1.3,3);ctx.stroke();ctx.beginPath();ctx.moveTo(x-s,y-s*.6);ctx.lineTo(x,y+s*.1);ctx.lineTo(x+s,y-s*.6);ctx.stroke();ctx.globalAlpha=1;}
 
 /* ---------------- Part one: The call ---------------- */
@@ -102,7 +103,7 @@ F1.render=function(t){
   panel(110,200,400,280,ga);text('What they found',134,236,15,C.muted,600,'left',ga);
   FOUND.forEach(([s,v],i)=>{const a=prog(t,1.4+i*1.2,2+i*1.2);const y=290+i*66;text(s,134,y,13,i?C.amber:C.sky,600,'left',a);text(v,134,y+26,19,C.ink,600,'left',a);
     if(t>17.6)text('Public',486,y+26,14,C.red,700,'right',prog(t,17.6+i*.3,18+i*.3));});
-  personGlyph(CALLER[0],CALLER[1],30,C.red,'#2A0A0B',prog(t,.8,1.4));text('Caller',CALLER[0],CALLER[1]+56,16,C.ink,600,'center',prog(t,.8,1.4));
+  personGlyph(CALLER[0],CALLER[1],30,C.red,'#FFDCD2',prog(t,.8,1.4));text('Caller',CALLER[0],CALLER[1]+56,16,C.ink,600,'center',prog(t,.8,1.4));
   headsetAgent(AGENT[0],AGENT[1],30,prog(t,6.8,7.4));text('Help desk',AGENT[0],AGENT[1]+56,16,C.ink,600,'center',prog(t,6.8,7.4));
   // the call
   wave(CALLER[0]+40,AGENT[0]-40,CALLER[1],C.nodeHi,win(t,7.6,20.4,.5),t);
@@ -111,18 +112,18 @@ F1.render=function(t){
   const ca=prog(t,13,13.6);
   if(ca>0){panel(640,230,320,230,ca);text('Identity checks',664,266,15,C.muted,600,'left',ca);
     CHECKS.forEach((c,i)=>{const a=prog(t,13.6+i*.8,14+i*.8);const y=316+i*42;text(c,664,y,18,C.ink,500,'left',a);check(918,y-12,16,C.green,a,a);});
-    pill('Verified',664,436,C.green,'#04140A',prog(t,16.2,16.8),14);}
+    pill('Verified',664,436,C.green,'#D3FBDD',prog(t,16.2,16.8),14);}
   // the CFO's account
   const pa=prog(t,1,1.6);const owned=t>26.4;
   panel(CFO.x,CFO.y,CFO.w,CFO.h,pa,{stroke:owned?C.red:C.panelLine,lw:owned?2.5:1.5});
-  personGlyph(CFO.x+48,CFO.y+54,24,C.amber,'#2A2410',pa);text('CFO',CFO.x+86,CFO.y+50,22,C.ink,700,'left',pa);text('Executive account',CFO.x+86,CFO.y+74,14,C.muted,400,'left',pa);
+  personGlyph(CFO.x+48,CFO.y+54,24,C.amber,'#FFE9C9',pa);text('CFO',CFO.x+86,CFO.y+50,22,C.ink,700,'left',pa);text('Executive account',CFO.x+86,CFO.y+74,14,C.muted,400,'left',pa);
   const rows=[['Password','••••••••••','Reset by the help desk',20.6],['Registered device',"CFO's phone","Attacker's phone",22],['Access','Over-privileged',null,0],['Signed in','CFO','Attacker',27]];
   rows.forEach(([l,v,v2,at],i)=>{const y=CFO.y+150+i*82;text(l,CFO.x+28,y,14,C.muted,400,'left',pa);const sw=v2?prog(t,at,at+.5):0;
     text(v,CFO.x+28,y+30,20,i===2?C.amber:C.ink,600,'left',pa*(1-sw));if(sw>0)text(v2,CFO.x+28,y+30,20,C.red,700,'left',sw);});
   arrow(AGENT[0]+40,AGENT[1]-30,CFO.x-8,CFO.y+250,C.teal,win(t,20,25.6,.4),prog(t,20,20.8));
   text('Reset',960,560,15,C.teal,700,'center',win(t,20.4,25.6,.4));
   drawEdge(CALLER[0]+20,CALLER[1]+34,CFO.x+60,CFO.y+CFO.h+6,C.red,2.5,prog(t,26.4,27),prog(t,26.4,27.6),.16);
-  pillC('Signed in as the CFO',CFO.x+CFO.w/2+60,CFO.y+CFO.h+52,C.red,'#2A0A0B',prog(t,27.6,28.2),15);
+  pillC('Signed in as the CFO',CFO.x+CFO.w/2+60,CFO.y+CFO.h+52,C.red,'#FFDCD2',prog(t,27.6,28.2),15);
   caption(t,[[.4,7,'A 2025 case ReliaQuest attributed to Scattered Spider.'],[7.2,13,'A call to the help desk, as the CFO.'],[13.2,19.6,'Every identity check passes. The answers were public.'],
     [19.8,26.2,'Password and registered device, reset.'],[26.4,34,'No exploit. They just sign in.']]);
 };
@@ -136,27 +137,27 @@ const LBL={cfo:'CFO account',entra:'Entra ID',sp:'SharePoint',exo:'Exchange Onli
 const ENTRA_DOTS=[0,1,2,3,4,5,6].map(i=>{const a=i/7*Math.PI*2-Math.PI/2;return[N.entra[0]+Math.cos(a)*50,N.entra[1]+Math.sin(a)*42];});
 const PRIV=[0,2,5];
 function caseWorld(t,o={}){
-  LANES.forEach(l=>{panel(60,l.y,1480,l.h,1,{fill:'rgba(16,40,58,.45)',stroke:'#1B3746'});ctx.globalAlpha=1;rrect(84,l.y+26,12,12,3);ctx.fillStyle=l.col;ctx.fill();
+  LANES.forEach(l=>{panel(60,l.y,1480,l.h,1,{fill:'rgba(255,255,255,.72)',stroke:'#DFE6DE'});ctx.globalAlpha=1;rrect(84,l.y+26,12,12,3);ctx.fillStyle=l.col;ctx.fill();
     text(l.k,106,l.y+38,20,C.ink,700,'left',1);text(l.sub,84,l.y+64,14,C.muted,400,'left',1);});
   const lit=o.lit||{};const col=k=>lit[k]?C.red:C.nodeHi;
   Object.keys(LBL).forEach(k=>text(LBL[k],N[k][0],N[k][1]+(k==='entra'?78:58),14,lit[k]?C.red:C.muted,lit[k]?700:500,'center',1));
-  personGlyph(N.cfo[0],N.cfo[1],24,C.red,'#2A0A0B',1);
-  ENTRA_DOTS.forEach((p,i)=>{drawEdge(N.entra[0],N.entra[1],p[0],p[1],'#2E2F5A',1.5,1);});
-  circle(N.entra[0],N.entra[1],12,'#1C1838',C.purple,2,1);
-  ENTRA_DOTS.forEach((p,i)=>{const pr=PRIV.includes(i)&&(o.privMap||0)>0;circle(p[0],p[1],9,pr?'#2A2410':'#16303F',pr?C.amber:C.nodeHi,2,1);if(pr&&o.roles>0)circle(p[0],p[1],15,null,C.red,2,o.roles);});
+  personGlyph(N.cfo[0],N.cfo[1],24,C.red,'#FFDCD2',1);
+  ENTRA_DOTS.forEach((p,i)=>{drawEdge(N.entra[0],N.entra[1],p[0],p[1],'#C9B9FB',1.5,1);});
+  circle(N.entra[0],N.entra[1],12,'#E6DEFE',C.purple,2,1);
+  ENTRA_DOTS.forEach((p,i)=>{const pr=PRIV.includes(i)&&(o.privMap||0)>0;circle(p[0],p[1],9,pr?'#FFE9C9':'#F5F8F4',pr?C.amber:C.nodeHi,2,1);if(pr&&o.roles>0)circle(p[0],p[1],15,null,C.red,2,o.roles);});
   [-34,0,34].forEach((dx,i)=>docCard(N.sp[0]+dx-20,N.sp[1]-26+(i===1?-6:0),40,52,1,(o.spHit||0)>0&&i!==2?C.amber:null));
   mailGlyph(N.exo[0],N.exo[1],20,col('exo'),1);
-  shieldGlyph(N.fw[0],N.fw[1],22,o.fwGone?C.red:C.nodeHi,o.fwGone?'#2A0A0B':'#16303F',1,false);
-  deviceGlyph(N.vdi[0],N.vdi[1],col('vdi'),'#16303F',1);
-  [-22,22].forEach((dx,i)=>personGlyph(N.accts[0]+dx,N.accts[1],18,(o.accts||0)>i?C.red:C.nodeHi,(o.accts||0)>i?'#2A0A0B':'#16303F',1));
-  panel(N.vpn[0]-40,N.vpn[1]-20,80,40,1,{fill:'#16303F',stroke:col('vpn'),r:20});mono('VPN',N.vpn[0],N.vpn[1]+6,15,col('vpn'),700,'center',1);
-  serverGlyph(N.vm[0],N.vm[1],22,lit.vm?C.red:C.node,lit.vm?'#2A0A0B':'#0E1A22',lit.vm?1:.6);
-  serverGlyph(N.dc[0],N.dc[1],22,o.dcDown?C.node:col('dc'),'#16303F',o.dcDown?.5:1);
+  shieldGlyph(N.fw[0],N.fw[1],22,o.fwGone?C.red:C.nodeHi,o.fwGone?'#FFDCD2':'#F5F8F4',1,false);
+  deviceGlyph(N.vdi[0],N.vdi[1],col('vdi'),'#F5F8F4',1);
+  [-22,22].forEach((dx,i)=>personGlyph(N.accts[0]+dx,N.accts[1],18,(o.accts||0)>i?C.red:C.nodeHi,(o.accts||0)>i?'#FFDCD2':'#F5F8F4',1));
+  panel(N.vpn[0]-40,N.vpn[1]-20,80,40,1,{fill:'#F5F8F4',stroke:col('vpn'),r:20});mono('VPN',N.vpn[0],N.vpn[1]+6,15,col('vpn'),700,'center',1);
+  serverGlyph(N.vm[0],N.vm[1],22,lit.vm?C.red:C.node,lit.vm?'#FFDCD2':'#EBF1EA',lit.vm?1:.6);
+  serverGlyph(N.dc[0],N.dc[1],22,o.dcDown?C.node:col('dc'),'#F5F8F4',o.dcDown?.5:1);
   lockGlyph(N.vault[0],N.vault[1]+4,30,col('vault'),1);
 }
 function hop(a,b,t0,t1,t,alpha=1,bend=.1){const p=prog(t,t0,t1);const[x1,y1]=N[a],[x2,y2]=N[b];const d=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/d,uy=(y2-y1)/d,r=a==='entra'||b==='entra'?0:30;
   drawEdge(x1+ux*(a==='entra'?66:r),y1+uy*(a==='entra'?66:r),x2-ux*(b==='entra'?66:r),y2-uy*(b==='entra'?66:r),C.red,2.5,alpha*.85,p,bend,[7,5]);}
-function token(t,kf){const[x,y]=path(t,kf);circle(x,y,9,C.red,'#FFD1D1',2,1);}
+function token(t,kf){const[x,y]=path(t,kf);circle(x,y,9,C.red,'#BF3A1F',2,1);}
 
 /* ---------------- Part two: From one account to the directory ---------------- */
 const F2={dur:32};
@@ -166,16 +167,16 @@ F2.render=function(t){
   caseWorld(t,{lit,privMap:prog(t,3.6,4.4),spHit:prog(t,10.4,11),accts:prog(t,20.6,21.2)*1+prog(t,21.8,22.4)});
   hop('cfo','entra',1,2.6,t,win(t,1,32,.3),-.12);
   if(t>2.6&&t<8.4){const bp=clamp((t-2.8)/2.4,0,1);circle(N.entra[0],N.entra[1],lerp(10,70,ease(bp)),null,C.amber,2,1-bp);}
-  pillC('Privileged accounts and groups',N.entra[0],YC-70,C.amber,'#1A1405',win(t,4.2,13,.4),13);
+  pillC('Privileged accounts and groups',N.entra[0],YC-70,C.amber,'#FFE9C9',win(t,4.2,13,.4),13);
   hop('entra','sp',8.4,9.8,t,win(t,8.4,32,.3),-.12);
-  pillC('Sensitive files',N.sp[0],YC-70,C.amber,'#1A1405',win(t,10.6,14,.4),13);
+  pillC('Sensitive files',N.sp[0],YC-70,C.amber,'#FFE9C9',win(t,10.6,14,.4),13);
   // down to on-prem
   drawEdge(N.cfo[0],N.cfo[1]+30,N.vdi[0],N.vdi[1]-22,C.red,2.5,.85,prog(t,13.2,14.4),0,[7,5]);
-  pillC("CFO's credentials",N.cfo[0]+110,(YC+YO)/2+10,C.red,'#2A0A0B',win(t,13.6,19.6,.4),13);
+  pillC("CFO's credentials",N.cfo[0]+110,(YC+YO)/2+10,C.red,'#FFDCD2',win(t,13.6,19.6,.4),13);
   hop('vdi','accts',19.6,20.6,t);
-  pillC('Social engineering',N.accts[0],YO-46,C.red,'#2A0A0B',win(t,20,25,.4),13);
+  pillC('Social engineering',N.accts[0],YO-46,C.red,'#FFDCD2',win(t,20,25,.4),13);
   hop('accts','vpn',23,24,t);
-  pill('Remote access',N.vpn[0]+52,YO+6,C.red,'#2A0A0B',win(t,24,29,.4),13);
+  pill('Remote access',N.vpn[0]+52,YO+6,C.red,'#FFDCD2',win(t,24,29,.4),13);
   token(t,[[0,...N.cfo],[1,...N.cfo],[2.6,...N.entra],[8.4,...N.entra],[9.8,...N.sp],[12.6,...N.sp],[13.2,...N.cfo],[14.4,...N.vdi],[19.6,...N.vdi],[20.6,...N.accts],[23,...N.accts],[24,...N.vpn]]);
   caption(t,[[.4,8.2,'From the CFO account, map Entra ID.'],[8.4,13,'Then find the sensitive SharePoint files.'],[13.2,19.4,"Sign in to virtual desktops as the CFO."],
     [19.6,25.6,'Two more accounts, then VPN access.'],[25.8,32,'Now they are working on-prem.']]);
@@ -190,35 +191,35 @@ F3.render=function(t){
   const lit={vdi:1,accts:1,vpn:1,vm:t>1.4,dc:t>6.6,vault:t>26.6,exo:t>34.6};
   caseWorld(t,{lit,privMap:1,spHit:1,accts:2,dcDown:t>8&&t<11.6?1:0,roles:prog(t,33,33.8),fwGone:t>41.4});
   hop('vpn','vm',.6,1.6,t);
-  pillC('Reactivated',N.vm[0],YO-48,C.red,'#2A0A0B',win(t,1.6,6.4,.4),13);
+  pillC('Reactivated',N.vm[0],YO-48,C.red,'#FFDCD2',win(t,1.6,6.4,.4),13);
   // shut the DC down, take NTDS.dit
   hop('vm','dc',6.4,7.4,t);
-  const pw=win(t,8,11.6,.3);if(pw>0){pillC('Powered off',N.dc[0],YO-48,C.node,'#0A1B26',pw,13);}
+  const pw=win(t,8,11.6,.3);if(pw>0){pillC('Powered off',N.dc[0],YO-48,C.node,'#F5F8F4',pw,13);}
   const fp=clamp((t-11.8)/1.8,0,1);
-  if(t>11.8&&t<18){const x=lerp(N.dc[0],N.vm[0],ease(fp)),y=YO-60-Math.sin(fp*Math.PI)*40;panel(x-44,y-16,88,32,1,{fill:'#2A0A0B',stroke:C.red,r:8});mono('NTDS.dit',x,y+5,13,C.red,700,'center',1);}
-  pillC('Out of sight of endpoint detection',N.vm[0]+110,YO+100,C.amber,'#1A1405',win(t,13.6,18,.4),13);
+  if(t>11.8&&t<18){const x=lerp(N.dc[0],N.vm[0],ease(fp)),y=YO-60-Math.sin(fp*Math.PI)*40;panel(x-44,y-16,88,32,1,{fill:'#FFDCD2',stroke:C.red,r:8});mono('NTDS.dit',x,y+5,13,C.red,700,'center',1);}
+  pillC('Out of sight of endpoint detection',N.vm[0]+110,YO+100,C.amber,'#FFE9C9',win(t,13.6,18,.4),13);
   // why NTDS.dit matters
   const za=win(t,18,26.4,.5);
   if(za>0){ctx.globalAlpha=za*.75;ctx.fillStyle=C.bg;ctx.fillRect(0,170,W,H-170);ctx.globalAlpha=1;
-    panel(380,230,840,520,za,{fill:'#07141C',stroke:C.red,lw:2});mono('NTDS.dit',420,282,26,C.red,700,'left',za);text('The Active Directory database',560,280,18,C.muted,500,'left',za);
+    panel(380,230,840,520,za,{fill:'#FFFFFF',stroke:C.red,lw:2});mono('NTDS.dit',420,282,26,C.red,700,'left',za);text('The Active Directory database',560,280,18,C.muted,500,'left',za);
     NTDS_ROWS.forEach(([n,h],i)=>{const a=za*prog(t,18.8+i*.5,19.3+i*.5);const y=350+i*56;ctx.globalAlpha=a;ctx.fillStyle=C.panelLine;ctx.fillRect(420,y+18,760,1);ctx.globalAlpha=1;
       text(n,420,y,20,C.ink,600,'left',a);mono(h,1180,y,18,C.red,500,'right',a);});
     wrapText('A password hash for every account. Cracked offline, with no sign-in and nothing to alert on.',420,610,760,21,600,C.ink,za*prog(t,21.4,22),30);
     text('Resetting one password does nothing for the rest.',420,700,19,C.amber,700,'left',za*prog(t,23.4,24));}
   // the vault
   hop('dc','vault',26.6,27.6,t);
-  if(t>27.6){const n=Math.round(1400*ease(clamp((t-27.6)/3,0,1)));pillC(`${n.toLocaleString('en-NZ')}${n>=1400?'+':''} secrets`,N.vault[0],YO-52,C.red,'#2A0A0B',win(t,27.6,33,.4),14);}
+  if(t>27.6){const n=Math.round(1400*ease(clamp((t-27.6)/3,0,1)));pillC(`${n.toLocaleString('en-NZ')}${n>=1400?'+':''} secrets`,N.vault[0],YO-52,C.red,'#FFDCD2',win(t,27.6,33,.4),14);}
   // back to the cloud: roles and inboxes
   drawEdge(N.vault[0]-30,YO-40,N.entra[0]+70,YC+40,C.red,2,win(t,32.6,40,.4)*.6,prog(t,32.6,33.6),.08,[7,5]);
-  pillC('Admin roles for their accounts',N.entra[0],YC-70,C.red,'#2A0A0B',win(t,33.4,40,.4),13);
+  pillC('Admin roles for their accounts',N.entra[0],YC-70,C.red,'#FFDCD2',win(t,33.4,40,.4),13);
   hop('entra','exo',34.4,35.6,t,win(t,34.4,40,.4),-.14);
-  pillC('Exchange Administrator',N.exo[0],YC-50,C.red,'#2A0A0B',win(t,35.4,40,.4),13);
+  pillC('Exchange Administrator',N.exo[0],YC-50,C.red,'#FFDCD2',win(t,35.4,40,.4),13);
   if(t>35.6&&t<40){[0,1,2].forEach(i=>{const u=frac(t*.7+i/3);mailGlyph(N.exo[0]-70+u*20,N.exo[1]+lerp(-30,30,i/2),8,C.red,Math.min(1,u*4,(1-u)*4));});}
   mono('ngrok',N.vpn[0],YO+96,14,C.red,700,'center',win(t,34,40,.4));
   // caught
   const ca=prog(t,40.2,40.8);
-  if(ca>0){pillC('Detected',N.cfo[0],YC-58,C.green,'#04140A',ca,14);}
-  blockX(N.fw[0],N.fw[1],prog(t,41.4,42),14);pillC('Rule collection groups deleted',N.fw[0]-60,YC-50,C.red,'#2A0A0B',prog(t,41.6,42.2),12);
+  if(ca>0){pillC('Detected',N.cfo[0],YC-58,C.green,'#D3FBDD',ca,14);}
+  blockX(N.fw[0],N.fw[1],prog(t,41.4,42),14);pillC('Rule collection groups deleted',N.fw[0]-60,YC-50,C.red,'#FFDCD2',prog(t,41.6,42.2),12);
   caption(t,[[.4,6.2,'Reactivate a decommissioned VM, out of sight.'],[6.4,11.6,'Shut down a virtual domain controller.'],[11.8,17.8,'Copy NTDS.dit while it is offline.'],
     [18,26.4,'Why that file matters.'],[26.6,32.6,'Over 1,400 secrets from a CyberArk vault, likely scripted.'],[32.8,40,'Admin roles, and Exchange Admin to read inboxes.'],
     [40.2,44.2,'Defenders caught it. The attackers turned to disruption.'],[44.4,48,'ReliaQuest says the likely ransomware never ran.']]);
@@ -247,7 +248,7 @@ F4.render=function(t){
     circle(e.x,AXY,9,col,null,0,a);const w=230,h=150,x=clamp(e.x-w/2,90,1510-w),y=e.up?AXY-48-h:AXY+48;
     drawEdge(e.x,e.up?AXY-10:AXY+10,e.x,e.up?y+h:y,col,1.5,a);
     panel(x,y+(e.up?-1:1)*(1-a)*12,w,h,a,{stroke:col});text(e.d,x+16,y+30,15,col,700,'left',a);wrapText(e.s,x+16,y+60,w-32,17,600,C.ink,a,22);
-    pill(rep?'Reported':'Said by '+e.tag,x+16,y+h-16,rep?'#2A2410':'#0E2A1C',col,a,12);});
+    pill(rep?'Reported':'Said by '+e.tag,x+16,y+h-16,rep?'#FFE9C9':'#D3FBDD',col,a,12);});
   // the cost
   const IMP=[['46 days','without online clothing orders'],['~£300m','estimated hit to operating profit, May 2025'],['Not confirmed','Scattered Spider attribution, or any ransom paid']];
   IMP.forEach(([v,s],i)=>{const a=prog(t,30.4+i*.6,31+i*.6);if(a<=0)return;const x=130+i*460,y=700;panel(x,y,420,120,a);
@@ -277,12 +278,12 @@ F5.render=function(t){
   if(out<1)LEFT.forEach((c,i)=>{const col=i%4,row=Math.floor(i/4);const x=CX5+col*(CW5+30),y=220+row*(CH5+24);
     const ap=prog(t,.4+i*.18,1+i*.18)*(1-out);if(ap<=0)return;
     const red=prog(t,2.6+i*.4,3+i*.4);const fixed=c.fixed&&t>10.8;const after=prog(t,12.4+i*.4,12.9+i*.4);
-    panel(x,y,CW5,CH5,ap,{fill:fixed?'#0E2A1C':red>.5?'#2A0F12':C.panel,stroke:fixed?C.green:red>.5?C.red:C.panelLine,lw:red>.5||fixed?2.5:1.5});
+    panel(x,y,CW5,CH5,ap,{fill:fixed?'#D3FBDD':red>.5?'#FFDCD2':C.panel,stroke:fixed?C.green:red>.5?C.red:C.panelLine,lw:red>.5||fixed?2.5:1.5});
     text(c.t,x+22,y+42,20,C.ink,700,'left',ap);text(c.s,x+22,y+72,16,C.muted,400,'left',ap);
     if(fixed){check(x+24,y+CH5-34,16,C.green,ap,prog(t,10.8,11.4));text(c.after,x+52,y+CH5-22,17,C.green,700,'left',ap);}
     else if(!c.fixed)text(c.after,x+22,y+CH5-22,17,C.red,700,'left',after*ap);});
   const ba=prog(t,7.8,8.4)*(1-out);
-  if(ba>0){const x=CX5,y=600,w=4*CW5+90,h=70;panel(x,y,w,h,ba,{fill:'#0E2A1C',stroke:C.green});
+  if(ba>0){const x=CX5,y=600,w=4*CW5+90,h=70;panel(x,y,w,h,ba,{fill:'#D3FBDD',stroke:C.green});
     ctx.save();rrect(x,y,w,h,14);ctx.clip();ctx.globalAlpha=ba*.35;ctx.fillStyle=C.green;ctx.fillRect(x,y,w*sweep,h);ctx.restore();ctx.globalAlpha=1;
     text("Reset the CFO's password and revoke sessions",x+w/2,y+44,24,C.ink,700,'center',ba);}
   // controls
@@ -296,25 +297,25 @@ F5.beats=[[0,'What they left'],[7.8,'Reset one account'],[17.4,'The help desk is
 
 /* ---------------- Summary: loops as an outro ---------------- */
 const F6={dur:9};
-function vizCall(cx,cy,t,ap){const c=t%6;personGlyph(cx-110,cy,22,C.red,'#2A0A0B',ap);headsetAgent(cx+110,cy,22,ap);wave(cx-80,cx+80,cy,C.nodeHi,ap*(1-prog(c,5.2,5.8)),t);}
-function vizDir(cx,cy,t,ap){const c=t%6;serverGlyph(cx-90,cy,22,C.nodeHi,'#16303F',ap);serverGlyph(cx+90,cy,22,C.red,'#2A0A0B',ap);
-  const u=clamp((c-.6)/2,0,1);if(u>0&&u<1){const x=lerp(cx-60,cx+60,ease(u));panel(x-40,cy-60,80,28,ap,{fill:'#2A0A0B',stroke:C.red,r:7});mono('NTDS.dit',x,cy-41,12,C.red,700,'center',ap);}}
+function vizCall(cx,cy,t,ap){const c=t%6;personGlyph(cx-110,cy,22,C.red,'#FFDCD2',ap);headsetAgent(cx+110,cy,22,ap);wave(cx-80,cx+80,cy,C.nodeHi,ap*(1-prog(c,5.2,5.8)),t);}
+function vizDir(cx,cy,t,ap){const c=t%6;serverGlyph(cx-90,cy,22,C.nodeHi,'#F5F8F4',ap);serverGlyph(cx+90,cy,22,C.red,'#FFDCD2',ap);
+  const u=clamp((c-.6)/2,0,1);if(u>0&&u<1){const x=lerp(cx-60,cx+60,ease(u));panel(x-40,cy-60,80,28,ap,{fill:'#FFDCD2',stroke:C.red,r:7});mono('NTDS.dit',x,cy-41,12,C.red,700,'center',ap);}}
 function vizBiz(cx,cy,t,ap){const c=t%6;for(let i=0;i<3;i++){const x=cx-100+i*100;const d=prog(c,.8+i*.6,1.2+i*.6)*(1-prog(c,5.2,5.8));
-  serverGlyph(x,cy,22,d>.5?C.amber:C.nodeHi,d>.5?'#2A2410':'#16303F',ap);if(d>0)lockGlyph(x,cy+40,14,C.amber,ap*d);}}
+  serverGlyph(x,cy,22,d>.5?C.amber:C.nodeHi,d>.5?'#FFE9C9':'#F5F8F4',ap);if(d>0)lockGlyph(x,cy+40,14,C.amber,ap*d);}}
 F6.render=function(t){backdrop();
   const cards=[{x:130,title:'Talk your way in',lines:['Public and breached data','A call as an executive','Password and device reset']},
     {x:590,title:'Take the directory',lines:['Map Entra ID and SharePoint','Hidden VM, then NTDS.dit','Vault secrets, admin roles']},
     {x:1050,title:'Hit the business',lines:['ESXi encrypted, as reported','Six weeks without online orders','About £300m, by M&S estimate']}];
   cards.forEach((c,k)=>{const ap=prog(t,.6+k*.5,1.4+k*.5);if(ap<=0)return;const dy=(1-ap)*16;const x=c.x,y=196+dy,w=420,h=448;const cx=x+w/2;
     panel(x,y,w,h,ap,{lw:1.5});
-    ctx.save();rrect(x+20,y+20,w-40,220,12);ctx.clip();ctx.globalAlpha=ap;ctx.fillStyle='#0C2130';ctx.fillRect(x+20,y+20,w-40,220);ctx.globalAlpha=1;
+    ctx.save();rrect(x+20,y+20,w-40,220,12);ctx.clip();ctx.globalAlpha=ap;ctx.fillStyle='#EBF1EA';ctx.fillRect(x+20,y+20,w-40,220);ctx.globalAlpha=1;
     if(k===0)vizCall(cx,y+130,t,ap);else if(k===1)vizDir(cx,y+140,t,ap);else vizBiz(cx,y+120,t,ap);
     ctx.restore();
-    text(c.title,x+28,y+290,26,C.ink,700,'left',ap);
+    text(c.title,x+28,y+290,28,C.ink,700,'left',ap,DISPLAY);
     c.lines.forEach((l,i)=>{const ly=y+334+i*34;circle(x+36,ly-6,4,C.red,null,0,ap);text(l,x+56,ly,17,C.muted,400,'left',ap);});});
   const fb=prog(t,2.2,3);
   if(fb>0){const x=130,y=672,w=1340,h=84;
-    ctx.globalAlpha=fb;rrect(x,y,w,h,14);ctx.fillStyle='#2A0F12';ctx.fill();ctx.strokeStyle=C.red;ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;
+    ctx.globalAlpha=fb;rrect(x,y,w,h,14);ctx.fillStyle='#FFDCD2';ctx.fill();ctx.strokeStyle=C.red;ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;
     text('ReliaQuest case via CSO Online, and M&S as publicly reported, 2025',800,y+52,26,C.ink,700,'center',fb);}
   caption(t,[[.3,1e9,'One phone call. Then the whole directory.']]);
 };

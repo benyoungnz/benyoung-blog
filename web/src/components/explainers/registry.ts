@@ -70,4 +70,22 @@ export const explainers: Record<string, ExplainerInfo> = {
     href: '/tools/midnight-blizzard/',
     load: () => import('./midnight-blizzard/film.js'),
   },
+  'identity-recovery-map': {
+    title: 'Recovering only what the attacker changed',
+    tagline: 'Your attack timeline is your recovery map',
+    href: '/tools/identity-recovery-map/',
+    load: () => import('./identity-recovery-map/film.js'),
+  },
+  'pqc-warning': {
+    title: 'What the post-quantum warning is about',
+    tagline: 'Your data will outlive the maths protecting it.',
+    href: '/tools/pqc-warning/',
+    load: () => import('./pqc-warning/film.js'),
+  },
+  'nemesiis': {
+    title: 'How NemesIIS works, and what it left on my server',
+    tagline: 'One request, no login. Then the traces, and the backups.',
+    href: '/tools/nemesiis/',
+    load: () => import('./nemesiis/film.js'),
+  },
 };

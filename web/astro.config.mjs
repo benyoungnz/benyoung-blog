@@ -36,6 +36,9 @@ export default defineConfig({
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,
+		// Few widths per image: each width is a separate Cloudflare Images transformation, and the
+		// free plan allows 5,000 unique ones a month. Astro adds the image's own width and 2x.
+		breakpoints: [640, 1280],
 		// Lets <Image> resize EmDash media through /_image (the Images binding). EmDash only adds
 		// this itself when its own `siteUrl` is set, which would also change passkey sign-in.
 		remotePatterns: [{ protocol: "https", hostname: "benyoung.blog", pathname: "/_emdash/api/media/file/**" }],

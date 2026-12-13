@@ -3,7 +3,7 @@
 // Pure canvas drawing: createFilm(ctx) returns the timeline the Explainer player drives.
 // Drawn on a fixed 1600x900 stage; the player scales the context to the canvas size.
 // Sources: Searchlight Cyber's NemesIIS research (slcyber.io, 8 and 9 Dec 2026) for the mechanism, and the logs,
-// evidence and Veeam backup scan from one exploited legacy IIS server (9 to 12 Dec 2026) for the data. No synthetic data.
+// evidence and Veeam backup scan from one exploited legacy IIS server (9 to 13 Dec 2026) for the data. No synthetic data.
 
 export default function createFilm(ctx) {
 const W=1600,H=900;
@@ -119,7 +119,7 @@ function hub(x,y,r,col,fill,alpha,icon,o={}){if(alpha<=0)return;halo(x,y,r*2.1,c
   if(icon)icon(x,y,r*.55,o.iconCol||C.ink,o.iconFill||col,alpha);}
 
 /* ---------------- Shared stage for part one ---------------- */
-// Real incident: one legacy IIS 10 / .NET Framework 4.7.2 server, 9 to 12 December 2026.
+// Real incident: one legacy IIS 10 / .NET Framework 4.7.2 server, 9 to 13 December 2026.
 // Mechanism per Searchlight Cyber's NemesIIS research (8 and 9 Dec 2026). Nothing here is a working request:
 // no paths, build numbers or request shapes, by design.
 const ATK=[130,285];
@@ -265,18 +265,19 @@ F1.render=function(t){
 F1.beats=[[0,'One request'],[6.6,'Legacy apps'],[13.4,'Three path tricks'],[20.4,'Outside the site'],[27,'Code generation'],[33.6,'The breakout'],[41.2,'Code runs']];
 
 /* ---------------- Part two: What hit my server ---------------- */
-const DAYS=[['9 Dec',1913],['10 Dec',6931],['11 Dec',460],['12 Dec',6584]];
-const CH={x0:300,base:690,max:6931,h:310,bw:170,gap:90};
+const DAYS=[['9 Dec',1913],['10 Dec',6931],['11 Dec',460],['12 Dec',7345],['13 Dec',8995]];
+const CH={x0:300,base:690,max:8995,h:310,bw:140,gap:76};
 function dayBars(t,a,o={}){if(a<=0)return;const n=o.n||3;
   ctx.globalAlpha=a;ctx.strokeStyle=C.panelLine;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(230,CH.base+.5);ctx.lineTo(1370,CH.base+.5);ctx.stroke();ctx.globalAlpha=1;
   // patch released line, before 9 Dec
   drawEdge(250,CH.base,250,CH.base-CH.h-30,C.green,2,a*.9,1,0,[6,6]);text('Patch released 8 Dec',260,CH.base-CH.h-14,14,C.green,600,'left',a);
   DAYS.slice(0,n).forEach(([d,v],i)=>{const x=CH.x0+i*(CH.bw+CH.gap);const ba=a*prog(t,(o.in||0)+i*.4,(o.in||0)+.6+i*.4);if(ba<=0)return;
-    const post=i===3,hh=v/CH.max*CH.h*prog(t,(o.in||0)+i*.4,(o.in||0)+.9+i*.4);
+    const post=i>=3,hh=v/CH.max*CH.h*prog(t,(o.in||0)+i*.4,(o.in||0)+.9+i*.4);
     ctx.globalAlpha=ba;rrect(x,CH.base-hh,CH.bw,hh,6);ctx.fillStyle=post?'#FFE9C9':'#FFDCD2';ctx.fill();ctx.strokeStyle=post?C.amber:C.red;ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;
     text(v.toLocaleString('en-NZ'),x+CH.bw/2,CH.base-hh-14,22,C.ink,700,'center',ba);
     text(d,x+CH.bw/2,CH.base+30,17,C.muted,600,'center',ba);
-    if(i===2)text('to containment',x+CH.bw/2,CH.base+52,14,C.muted,400,'center',ba);});
+    if(i===2)text('to containment',x+CH.bw/2,CH.base+52,14,C.muted,400,'center',ba);
+    if(i===4)text('to 20:00 UTC',x+CH.bw/2,CH.base+52,14,C.muted,400,'center',ba);});
   if(n>3){const x=CH.x0+3*(CH.bw+CH.gap)-CH.gap/2;const pa=a*prog(t,o.in||0,(o.in||0)+.6);
     drawEdge(x,CH.base,x,CH.base-CH.h-30,C.green,2.5,pa);text('Patched 11 Dec',x-8,CH.base-CH.h-14,14,C.green,600,'right',pa);}}
 
@@ -323,28 +324,29 @@ F2.render=function(t){backdrop();
     mono('System.Web.dll  4.7.4108.0  →  4.7.4152.0',800,610,18,C.green,600,'center',a11*prog(t,23,23.6));}
   // ch12 postpatch
   const a12=win(t,25.4,31.8);
-  if(a12>0){dayBars(t,a12,{n:4,in:25.2});
-    pillC('0 got through',CH.x0+3*(CH.bw+CH.gap)+CH.bw/2,CH.base-90,'#D3FBDD',C.green,a12*prog(t,27.6,28.2),16);
-    pill('48 new sources',300,262,C.tile,C.ink,a12*prog(t,28.2,28.8),17);pill('7 back from the first wave, 2 of which had got in',300,306,'#FFDCD2',C.red,a12*prog(t,28.8,29.4),16);}
+  if(a12>0){dayBars(t,a12,{n:5,in:25.2});
+    pillC('0 got through',CH.x0+3.5*(CH.bw+CH.gap)+CH.bw/2,CH.base-CH.h-84,'#D3FBDD',C.green,a12*prog(t,27.6,28.2),16);
+    pill('93 new sources',300,262,C.tile,C.ink,a12*prog(t,28.2,28.8),17);pill('16 back from the first wave, 7 of which had got in',300,306,'#FFDCD2',C.red,a12*prog(t,28.8,29.4),16);}
   // ch13 payloads
   const a13=win(t,31.8,39.4);
-  if(a13>0){const rows=[['Before the patch, 9 to 11 Dec',[35,2,63]],['After the patch, 12 Dec',[10,58,32]]];
-    rows.forEach(([l,[m,tr,o]],i)=>{const y=330+i*170,ap=a13*prog(t,32.2+i*.8,32.9+i*.8);text(l,200,y-16,20,C.ink,700,'left',ap);
-      hbar(200,y,1200,80,[{v:m,fill:'#FFE9C9',col:C.amber,label:`X-Marker ${m}%`},{v:tr,fill:'#FFDCD2',col:C.red,label:tr>5?`X-Trace-Id ${tr}%`:''},{v:o,fill:'#F5F8F4',col:C.nodeHi,label:`Other ${o}%`}],ap,{fs:18});
-      if(tr<=5)text(`X-Trace-Id ${tr}%`,200+(m+tr/2)/100*1200,y+108,15,C.red,700,'center',ap);});
+  if(a13>0){const rows=[['Before the patch, 9 to 11 Dec',[35,2,63]],['After the patch, 12 Dec',[9,61,30]],['13 Dec',[3,71,26]]];
+    rows.forEach(([l,[m,tr,o]],i)=>{const y=270+i*150,ap=a13*prog(t,32.2+i*.8,32.9+i*.8);text(l,200,y-16,20,C.ink,700,'left',ap);
+      hbar(200,y,1200,76,[{v:m,fill:'#FFE9C9',col:C.amber,label:m>=12?`X-Marker ${m}%`:''},{v:tr,fill:'#FFDCD2',col:C.red,label:tr>=12?`X-Trace-Id ${tr}%`:''},{v:o,fill:'#F5F8F4',col:C.nodeHi,label:`Other ${o}%`}],ap,{fs:18});
+      if(m<12)text(`X-Marker ${m}%`,200,y+100,15,C.amber,700,'left',ap);
+      if(tr<12)text(`X-Trace-Id ${tr}%`,200+(m+tr/2)/100*1200+60,y+100,15,C.red,700,'left',ap);});
     text('Same exploit path, a different marker. Hunting for X-Marker alone misses most of it.',800,720,19,C.muted,400,'center',a13*prog(t,34.4,35));}
 
   caption(t,[[.3,6.2,'9 to 11 December: 9,314 requests to one server.'],
     [6.6,12.6,'Most guessed the wrong build. 120 got through.'],
     [13,18.8,'They left 12 web shells, one an in-memory loader.'],
     [19.2,25.2,'Patched: IIS now rejects it with a 400.'],
-    [25.6,31.6,'12 December: 6,584 attempts, 48 new sources.'],
+    [25.6,31.6,'After the patch: still climbing, from 93 new sources.'],
     [32,38.8,'X-Trace-Id overtook X-Marker as the payload.']]);
 };
 F2.beats=[[0,'The first wave'],[6.4,'Most missed'],[12.8,'Web shells'],[19,'Patched'],[25.4,'After the patch'],[31.8,'The payload changed']];
 
 /* ---------------- Part three: Finding it in the backups ---------------- */
-const TCARDS=[{t:'IIS log lines',s:'paths and payload markers',r:'4 rules',f:'HTTPERR log, 3 rules'},
+const TCARDS=[{t:'IIS log lines',s:'paths and payload markers',r:'5 rules',f:'HTTPERR log, 3 rules'},
   {t:'ASP.NET error event',s:'"Cannot use a leading .."',r:'1 rule',f:'2 x Application.evtx'},
   {t:'Compiled assemblies',s:'App_Web_*.dll files',r:'2 rules',f:'33 assemblies'},
   {t:'Web shells',s:'s.aspx and the AES loader',r:'2 rules',f:'All 12 shells'}];
@@ -386,9 +388,9 @@ FS.render=function(t){
   summary(t,[{title:'Why it works',lines:['Legacy path handling, below 4.6.2','Path tricks reach a Windows file','Its name becomes VB.NET code']},
     {title:'One server',lines:['9,314 requests, 120 got through','12 web shells left behind','0 got through after patching']},
     {title:'In the backups',lines:['YARA rules for every trace','Scanned in the restore points','Matched on the real artifacts']}],
-    'Sources: Searchlight Cyber research, and one server\'s logs, 9 to 12 Dec 2026','Patch it. Then check what it already left.',
+    'Sources: Searchlight Cyber research, and one server\'s logs, 9 to 13 Dec 2026','Patch it. Then check what it already left.',
     (k,cx,cy,t,ap)=>{if(k===0){['...','\\..\\','(X(...))'].forEach((s,i)=>mono(s,cx,cy-50+i*48,26,C.red,700,'center',ap));}
-      else if(k===1){[1913,6931,460,6584].forEach((v,i)=>{const h=v/6931*150;ctx.globalAlpha=ap;rrect(cx-130+i*68,cy+75-h,48,h,4);ctx.fillStyle=i===3?C.amber:C.red;ctx.fill();ctx.globalAlpha=1;});}
+      else if(k===1){[1913,6931,460,7345,8995].forEach((v,i)=>{const h=v/8995*150;ctx.globalAlpha=ap;rrect(cx-130+i*56,cy+75-h,40,h,4);ctx.fillStyle=i>=3?C.amber:C.red;ctx.fill();ctx.globalAlpha=1;});}
       else hub(cx,cy,48,C.green,'#D3FBDD',ap,(x,y,s,st,f,al)=>shieldGlyph(x,y,s,C.ink,'#D3FBDD',al),{pulse:t*.5});});
 };
 FS.beats=[[0,'Takeaway']];
